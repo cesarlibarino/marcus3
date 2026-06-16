@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Varani & Ladekani | Advocacia Criminal Estratégica</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      /* Paleta Suprema Corporativa - Inspirada no posicionamento do escritório */
+      --navy-deep: #0b1426;      /* Azul Noturno - Passa autoridade absoluta e sobriedade */
+      --navy-medium: #162542;    /* Tons médios corporativos */
+      --gold-royal: #bd9b60;     /* Ouro Velho Fosco - Transmite prestígio e alta sofisticação */
+      --gold-soft: #f4ef0710;    
+      --ice-bg: #f8fafc;         /* Fundo limpo e corporativo */
+      --white: #ffffff;
+      --text-dark: #191f2b;
+      --text-muted: #58657d;
+      --line-color: rgba(189, 155, 96, 0.15);
+      
+      --font-serif: 'Cinzel', serif;
+      --font-sans: 'Inter', sans-serif;
+      --transition: all .3s cubic-bezier(.25, .8, .25, 1);
+      --shadow-premium: 0 30px 60px rgba(11, 20, 38, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      outline: none;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--ice-bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Container global */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Cabeçalho Fixo */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(11, 20, 38, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(189, 155, 96, 0.2);
+      padding: 20px 0;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      color: var(--white);
+      font-size: 20px;
+      letter-spacing: 1px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .logo span {
+      color: var(--gold-royal);
+    }
+
+    .plantao-btn {
+      background: transparent;
+      color: var(--gold-royal);
+      border: 1px solid var(--gold-royal);
+      padding: 10px 22px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .plantao-btn:hover {
+      background: var(--gold-royal);
+      color: var(--navy-deep);
+      box-shadow: 0 0 20px rgba(189, 155, 96, 0.3);
+    }
+
+    /* Seções Base */
+    section {
+      padding: 100px 0;
+    }
+
+    /* Botão Primário de Conversão (Foco em Conversão Rápida) */
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: var(--gold-royal);
+      color: var(--navy-deep);
+      padding: 20px 38px;
+      border-radius: 4px;
+      font-weight: 800;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-decoration: none;
+      transition: var(--transition);
+      box-shadow: 0 15px 35px rgba(189, 155, 96, 0.25);
+      border: 1px solid var(--gold-royal);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px);
+      background: var(--white);
+      color: var(--navy-deep);
+      border-color: var(--white);
+      box-shadow: 0 20px 40px rgba(11, 20, 38, 0.15);
+    }
+
+    /* --- HERO DOBRA PRINCIPAL --- */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, #12203b 100%);
+      color: var(--white);
+      min-height: 95vh;
+      display: flex;
+      align-items: center;
+      padding-top: 140px;
+      padding-bottom: 80px;
+      position: relative;
+    }
+
+    /* Grafismo de fundo sofisticado */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 50%;
+      height: 100%;
+      background: radial-gradient(circle at 70% 30%, rgba(189, 155, 96, 0.08), transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .tag-urgente {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--gold-royal);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-bottom: 24px;
+    }
+
+    .tag-urgente::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      background: #ef4444;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 52px;
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-royal);
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 18px;
+      line-height: 1.65;
+      margin-bottom: 38px;
+      max-width: 580px;
+    }
+
+    /* Retângulo Clássico Jurídico para a Foto */
+    .frame-wrapper {
+      display: flex;
+      justify-content: center;
+      position: relative;
+    }
+
+    .image-frame {
+      width: 100%;
+      max-width: 380px;
+      background: var(--navy-medium);
+      border: 1px solid rgba(189, 155, 96, 0.4);
+      padding: 14px;
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .image-frame img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      filter: contrast(1.05);
+    }
+
+    /* Selo Flutuante de Plantão */
+    .badge-float {
+      position: absolute;
+      bottom: -25px;
+      right: -20px;
+      background: var(--white);
+      color: var(--navy-deep);
+      padding: 16px 24px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      border-left: 4px solid var(--gold-royal);
+      max-width: 240px;
+    }
+
+    .badge-float strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--gold-royal);
+      margin-bottom: 4px;
+    }
+
+    .badge-float span {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+    }
+
+    /* --- SEÇÃO: ATUAÇÃO CIRÚRGICA --- */
+    .section-title {
+      text-align: center;
+      max-width: 750px;
+      margin: 0 auto 64px;
+    }
+
+    .section-title h2 {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .grid-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .law-card {
+      background: var(--white);
+      border: 1px solid var(--line-color);
+      padding: 40px 32px;
+      transition: var(--transition);
+      position: relative;
+    }
+
+    .law-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-premium);
+      border-color: rgba(189, 155, 96, 0.4);
+    }
+
+    .law-card .icon-wrap {
+      font-size: 28px;
+      margin-bottom: 24px;
+      color: var(--gold-royal);
+    }
+
+    .law-card h3 {
+      font-family: var(--font-sans);
+      font-size: 20px;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+      font-weight: 700;
+    }
+
+    .law-card ul {
+      list-style: none;
+    }
+
+    .law-card ul li {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-left: 18px;
+      position: relative;
+    }
+
+    .law-card ul li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--gold-royal);
+      font-size: 16px;
+    }
+
+    /* --- SEÇÃO: FOCO EM ATENDIMENTO IMEDIATO --- */
+    .urgencia-section {
+      background: var(--navy-deep);
+      color: var(--white);
+    }
+
+    .urgencia-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .urgencia-text h2 {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      margin-bottom: 20px;
+    }
+
+    .urgencia-text p {
+      color: #92a1bd;
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    .urgencia-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .urgencia-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 24px;
+      transition: var(--transition);
+    }
+
+    .urgencia-box:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--gold-royal);
+    }
+
+    .urgencia-box h4 {
+      font-size: 16px;
+      color: var(--gold-royal);
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .urgencia-box p {
+      font-size: 13.5px;
+      color: #92a1bd;
+      line-height: 1.5;
+    }
+
+    /* --- SEÇÃO: AUTORIDADE / ESCRITÓRIO --- */
+    .about-split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .about-text .tag-prestigio {
+      color: var(--gold-royal);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .about-text h2 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      color: var(--navy-deep);
+      margin-bottom: 24px;
+    }
+
+    .about-text p {
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 24px;
+    }
+
+    .bullets-law {
+      margin-bottom: 32px;
+    }
+
+    .bullet-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 16px;
+      font-size: 15px;
+      color: var(--text-dark);
+      font-weight: 500;
+    }
+
+    .bullet-item b {
+      color: var(--gold-royal);
+    }
+
+    /* --- SEÇÃO: CTA FINAL --- */
+    .cta-final {
+      background: linear-gradient(180deg, #f1f4f9 0%, var(--white) 100%);
+      text-align: center;
+    }
+
+    .cta-card-box {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--white);
+      border: 1px solid var(--line-color);
+      padding: 60px 40px;
+      box-shadow: var(--shadow-premium);
+    }
+
+    .cta-card-box h2 {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      color: var(--navy-deep);
+      margin-bottom: 16px;
+    }
+
+    .cta-card-box p {
+      color: var(--text-muted);
+      font-size: 16px;
+      max-width: 620px;
+      margin: 0 auto 32px;
+    }
+
+    .footer-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    /* --- FOOTER INSTITUCIONAL --- */
+    footer {
+      background: var(--navy-deep);
+      color: rgba(255, 255, 255, 0.5);
+      padding: 60px 0 30px;
+      font-size: 13px;
+      border-top: 2px solid var(--gold-royal);
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 40px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 40px;
+      margin-bottom: 30px;
+    }
+
+    .footer-info h4 {
+      font-family: var(--font-serif);
+      color: var(--white);
+      font-size: 18px;
+      margin-bottom: 12px;
+    }
+
+    .footer-info p {
+      line-height: 1.6;
+    }
+
+    .footer-address {
+      text-align: right;
+      line-height: 1.6;
+    }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+    }
+
+    .credit {
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: rgba(255, 255, 255, 0.7);
+      text-transform: uppercase;
+    }
+
+    /* RESPONSIVIDADE EXCELENTE (MOBILE FIX) */
+    @media (max-width: 1024px) {
+      .hero-grid, .grid-cards, .urgencia-split, .about-split {
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+      .hero {
+        text-align: center;
+        padding-top: 120px;
+      }
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+      .portrait-wrap {
+        order: -1;
+      }
+      .badge-float {
+        right: 10px;
+      }
+      .footer-grid {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-address {
+        text-align: center;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section { padding: 70px 0; }
+      .hero h1 { font-size: 38px; }
+      .section-title h2 { font-size: 30px; }
+      .urgencia-grid { grid-template-columns: 1fr; }
+      .cta-card-box { padding: 40px 20px; }
+      .btn-main { width: 100%; padding: 18px 20px; font-size: 12px; }
+      .footer-bottom { flex-direction: column; gap: 14px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="container">
+      <div class="nav">
+        <a href="#inicio" class="logo">VARANI & LADEKANI<span>.</span></a>
+        <a href="https://api.whatsapp.com/send?phone=5511996608044" target="_blank" class="plantao-btn">Plantão Urgente</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-grid">
+          
+          <div>
+            <div class="tag-urgente">Atendimento Jurídico Imediato</div>
+            <h1>Proteção legal de alta complexidade com <span>sigilo absoluto</span>.</h1>
+            <p>
+              Está sob investigação, recebeu uma intimação policial ou responde a uma ação penal? A intervenção estratégica imediata nas primeiras horas é determinante para salvaguardar a sua liberdade e seus direitos.
+            </p>
+            <a href="https://api.whatsapp.com/send?phone=5511996608044" target="_blank" class="btn-main">
+              <span>Falar com Advogado Criminalista</span>
+            </a>
+          </div>
+
+          <div class="frame-wrapper">
+            <div class="image-frame">
+              <!-- CARREGAMENTO ONLINE DA FOTO DO EXPERT -->
+              <img src="expert.jpg" alt="Marcus Varani | Advocacia Criminal">
+              <div class="badge-float">
+                <strong>Defesa Técnica Activa</strong>
+                <span>Plantão permanente para prisões e flagrantes.</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ÁREAS DE ATUAÇÃO JURÍDICA -->
+    <section id="atuacao">
+      <div class="container">
+        <div class="section-title">
+          <h2>Áreas de Atuação Especializada</h2>
+          <p>Patrocínio de defesas complexas e acompanhamento integral em todas as etapas da persecução penal.</p>
+        </div>
+
+        <div class="grid-cards">
+          
+          <!-- Card 1 -->
+          <div class="law-card">
+            <div class="icon-wrap">🚨</div>
+            <h3>Garantia de Liberdade</h3>
+            <ul>
+              <li>Acompanhamento em Prisão em Flagrante</li>
+              <li>Audiência de Custódia Imparcial</li>
+              <li>Pedidos de Liberdade Provisória</li>
+              <li>Habeas Corpus de Urgência</li>
+            </ul>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="law-card">
+            <div class="icon-wrap">⚖️</div>
+            <h3>Defesa Criminal Ampla</h3>
+            <ul>
+              <li>Inquérito Policial e Investigações</li>
+              <li>Defesa Técnica em Processos Penais</li>
+              <li>Tribunal do Júri (Crimes contra a Vida)</li>
+              <li>Recursos Criminais em Tribunais Superiores</li>
+            </ul>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="law-card">
+            <div class="icon-wrap">🏛️</div>
+            <h3>Procedimentos Especiais</h3>
+            <ul>
+              <li>Crimes Patrimoniais e de Trânsito</li>
+              <li>Processos de Violência Doméstica</li>
+              <li>Lei de Drogas e Legislação Correlata</li>
+              <li>Execução Penal e Progressão de Regime</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- FOCO EM CONVERSÃO DE URGÊNCIA -->
+    <section class="urgencia-section" id="urgencia">
+      <div class="container">
+        <div class="urgencia-split">
+          
+          <div class="urgencia-text">
+            <h2>A atuação rápida evita erros processuais irreversíveis.</h2>
+            <p>
+              Prestar depoimentos sem a devida orientação técnica ou permitir que atos investigativos ocorram sem fiscalização jurídica fragiliza as chances de uma futura absolvição.
+            </p>
+            <a href="https://api.whatsapp.com/send?phone=5511996608044" target="_blank" class="btn-main">
+              <span>Acionar Suporte Criminal</span>
+            </a>
+          </div>
+
+          <div class="urgencia-grid">
+            
+            <div class="urgencia-box">
+              <h4>Análise de Risco Fria</h4>
+              <p>Mapeamento imediato da acusação e identificação de abusos ou nulidades processuais.</p>
+            </div>
+
+            <div class="urgencia-box">
+              <h4>Instrução de Depoimento</h4>
+              <p>Orientação integral sobre direitos constitucionais, incluindo o direito ao silêncio mitigado.</p>
+            </div>
+
+            <div class="urgencia-box">
+              <h4>Controle de Medidas</h4>
+              <p>Combate ativo a bloqueios patrimoniais ilegais, buscas abusivas ou prisões preventivas desnecessárias.</p>
+            </div>
+
+            <div class="urgencia-box">
+              <h4>Acompanhamento 24h</h4>
+              <p>Suporte jurídico permanente em delegacias, fóruns e instâncias prisionais em São Paulo.</p>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTORIDADE INSTITUCIONAL -->
+    <section id="sobre">
+      <div class="container">
+        <div class="about-split">
+          
+          <div class="frame-wrapper">
+            <div class="image-frame" style="border-color: rgba(11, 20, 38, 0.2);">
+              <img src="expert.jpg" alt="Escritório Varani & Ladekani">
+            </div>
+          </div>
+
+          <div class="about-text">
+            <span class="tag-prestigio">Experiência e Rigor Técnico</span>
+            <h2>Varani & Ladekani Advogados</h2>
+            <p>
+              Sediado em uma das regiões corporativas mais estratégicas de São Paulo, o escritório patrocina defesas criminais de alta complexidade com foco em excelência jurídica e atendimento artesanal personalizado.
+            </p>
+            
+            <div class="bullets-law">
+              <div class="bullet-item"><b>✓</b> Soluções jurídicas eficientes embasadas nas cortes superiores.</div>
+              <div class="bullet-item"><b>✓</b> Atendimento estritamente personalizado e discreto para cada cliente.</div>
+              <div class="bullet-item"><b>✓</b> Atuação combativa dedicada à proteção integral das garantias fundamentais.</div>
+              <div class="bullet-item"><b>✓</b> Sólida infraestrutura corporativa localizada no Itaim Bibi, São Paulo.</div>
+            </div>
+
+            <a href="https://api.whatsapp.com/send?phone=5511996608044" target="_blank" class="btn-main">
+              <span>Agendar Reunião Confidencial</span>
+            </a>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA DE CONVERSÃO FINAL -->
+    <section class="cta-final">
+      <div class="container">
+        <div class="cta-card-box">
+          <h2>Proteja seus direitos a partir do primeiro contato.</h2>
+          <p>
+            Não forneça declarações formais nem tome decisões críticas sem antes consultar uma banca de defesa técnica qualificada.
+          </p>
+          <a href="https://api.whatsapp.com/send?phone=5511996608044" target="_blank" class="btn-main">
+            <span>Falar Conosco via WhatsApp</span>
+          </a>
+          <div class="footer-note">Atendimento imediato • Sigilo profissional absoluto garantido por lei.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        
+        <div class="footer-info">
+          <h4>Varani & Ladekani Advogados</h4>
+          <p>Defesa técnica, estratégia jurídica qualificada e total empenho no cumprimento da ampla defesa.</p>
+        </div>
+
+        <div class="footer-address">
+          <p><b>Endereço:</b> Av. Pres. Juscelino Kubitschek, 1455 | Itaim Bibi</p>
+          <p>São Paulo — SP | CEP 04544-140</p>
+          <p><b>Contato:</b> varani@ladekani.com | 11 99660-8044</p>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Varani & Ladekani Advogados. Todos os direitos reservados.</p>
+        <p class="credit">Desenvolvido por DORYAN</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
